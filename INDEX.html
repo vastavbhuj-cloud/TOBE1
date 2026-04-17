@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVE STUDY CENTER BHUJ - Grammar Quiz</title>
+    <style>
+        body {
+            background-color: #0047AB; /* Professional Blue Background */
+            color: white; /* White Fonts */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid white;
+            padding-bottom: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 5px 0;
+            font-weight: normal;
+            font-size: 20px;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gujarati-text {
+            display: block;
+            margin-top: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFD700; /* Gold color for Gujarati readability */
+        }
+
+        .options-container {
+            margin-top: 10px;
+        }
+
+        button.option-btn {
+            background-color: white;
+            color: #0047AB;
+            border: none;
+            padding: 8px 20px;
+            margin-right: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button.option-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .right { color: #4CAF50; } /* Green */
+        .wrong { color: #FF5252; } /* Red */
+
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            color: #0047AB;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .submit-btn {
+            background-color: #FFD700;
+            color: #000;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>ACTIVE STUDY CENTER BHUJ</h1>
+        <h2>Harshayu Antani</h2>
+        <p>Fill in the blanks with: AM, IS, ARE</p>
+    </div>
+
+    <div class="quiz-container" id="quiz-form">
+        </div>
+
+    <button class="submit-btn" onclick="showFinalResult()">SHOW RESULT</button>
+
+    <div id="result-area">
+        <h3>EXAM COMPLETED</h3>
+        <p id="score-text"></p>
+        <button onclick="location.reload()" style="padding: 10px;">Retake Quiz</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "She _______ a teacher.", g: "તેણી શિક્ષિકા છે.", a: "is" },
+            { q: "They _______ friends.", g: "તેઓ મિત્રો છે.", a: "are" },
+            { q: "We _______ ready.", g: "અમે તૈયાર છીએ.", a: "are" },
+            { q: "Ram _______ a cricketer.", g: "રામ ક્રિકેટર છે.", a: "is" },
+            { q: "You _______ a mason.", g: "તમે કડિયો છો.", a: "are" },
+            { q: "I _______ happy.", g: "હું ખુશ છું.", a: "am" },
+            { q: "He _______ my brother.", g: "તે મારો ભાઈ છે.", a: "is" },
+            { q: "I _______ a student.", g: "હું વિદ્યાર્થી છું.", a: "am" },
+            { q: "It _______ a beautiful bird.", g: "તે એક સુંદર પક્ષી છે.", a: "is" },
+            { q: "The children _______ in the garden.", g: "બાળકો બગીચામાં છે.", a: "are" },
+            { q: "My father _______ a doctor.", g: "મારા પિતા ડોક્ટર છે.", a: "is" },
+            { q: "We _______ Indian.", g: "અમે ભારતીય છીએ.", a: "are" },
+            { q: "You _______ very kind.", g: "તમે ખૂબ દયાળુ છો.", a: "are" },
+            { q: "The sky _______ blue.", g: "આકાશ ભૂરું છે.", a: "is" },
+            { q: "These mangoes _______ sweet.", g: "આ કેરીઓ મીઠી છે.", a: "are" }
+        ];
+
+        let score = 0;
+        let answeredCount = 0;
+
+        const quizContainer = document.getElementById('quiz-form');
+
+        questions.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'question-block';
+            div.innerHTML = `
+                <div><strong>${index + 1}. ${item.q}</strong></div>
+                <span class="gujarati-text">(${item.g})</span>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(${index}, 'am', this)">AM</button>
+                    <button class="option-btn" onclick="checkAnswer(${index}, 'is', this)">IS</button>
+                    <button class="option-btn" onclick="checkAnswer(${index}, 'are', this)">ARE</button>
+                </div>
+                <div id="feedback-${index}" class="feedback"></div>
+            `;
+            quizContainer.appendChild(div);
+        });
+
+        function checkAnswer(index, userChoice, btn) {
+            const feedbackDiv = document.getElementById(`feedback-${index}`);
+            const buttons = btn.parentElement.querySelectorAll('button');
+            
+            // Disable buttons after selection
+            buttons.forEach(b => b.disabled = true);
+
+            if (userChoice === questions[index].a) {
+                feedbackDiv.innerText = "RIGHT";
+                feedbackDiv.className = "feedback right";
+                score++;
+            } else {
+                feedbackDiv.innerText = "WRONG";
+                feedbackDiv.className = "feedback wrong";
+            }
+            
+            feedbackDiv.style.display = "block";
+            answeredCount++;
+        }
+
+        function showFinalResult() {
+            if (answeredCount < 15) {
+                alert("Please answer all questions first!");
+                return;
+            }
+            const resultArea = document.getElementById('result-area');
+            const scoreText = document.getElementById('score-text');
+            resultArea.style.display = "block";
+            scoreText.innerText = `Your Total Score: ${score} / 15`;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
+</body>
+</html>
